@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 
 const authMiddleware = require('../middleware/authMiddleware');
+const uploadProfilePicture = require('../middleware/uploadMiddleware');
 
 const {
     addEmployeeValidation,
@@ -24,17 +25,27 @@ router.use(authMiddleware);
 // Get all employees
 router.get('/employees', getEmployees);
 
-// Add new employee
-router.post('/employees', addEmployeeValidation, addEmployee);
+// Add employee with optional profile picture
+router.post(
+    '/employees',
+    uploadProfilePicture,
+    addEmployeeValidation,
+    addEmployee
+);
 
-// Search employees by department or position
+// Search employees
 router.get('/employees/search', searchEmployees);
 
 // Get employee by ID
 router.get('/employees/:eid', getEmployeeById);
 
-// Update/Edit employee
-router.put('/employees/:eid', updateEmployeeValidation, updateEmployee);
+// Update employee with optional profile picture
+router.put(
+    '/employees/:eid',
+    uploadProfilePicture,
+    updateEmployeeValidation,
+    updateEmployee
+);
 
 // Delete employee
 router.delete('/employees', deleteEmployee);
