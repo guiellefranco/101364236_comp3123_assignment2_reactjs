@@ -195,10 +195,73 @@ const deleteEmployee = async (req, res, next) => {
   }
 };
 
+// Search employees by department or position
+const searchEmployees = async (req, res, next) => {
+    try {
+        const { department, position } = req.query;
+
+        // Only search employees belonging to the logged-in user
+        const filter = {
+            created_by: req.user.userId
+        };
+
+        const searchConditions = [];
+
+        // Escape special characters to prevent unsafe regex input
+        const escapeRegex = (value) => {
+            return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        };
+
+        // Validate search parameters
+        for (const [field, value] of Object.entries({
+            department,
+            position
+        })) {
+            if (value === undefined) {
+                continue;
+            }
+
+            if (
+                typeof value !== 'string' ||
+                !value.trim() ||
+                value.trim().length > 100
+            ) {
+                return res.status(400).json({
+                    message: `Invalid ${field} search value`
+                });
+            }
+
+            searchConditions.push({
+                [field]: {
+                    $regex: escapeRegex(value.trim()),
+                    $options: 'i'
+                }
+            });
+        }
+
+        // Require at least one search parameter
+        if (searchConditions.length === 0) {
+            return res.status(400).json({
+                message: 'Department or position is required'
+            });
+        }
+
+        filter.$or = searchConditions;
+
+        const employees = await Employee.find(filter);
+
+        return res.status(200).json(employees);
+
+    } catch (error) {
+        return next(error);
+    }
+};
+
 module.exports = {
   getEmployees,
   addEmployee,
   getEmployeeById,
   updateEmployee,
   deleteEmployee,
+  searchEmployees
 };

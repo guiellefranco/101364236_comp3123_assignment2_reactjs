@@ -14,7 +14,8 @@ const {
     addEmployee,
     getEmployeeById,
     updateEmployee,
-    deleteEmployee
+    deleteEmployee,
+    searchEmployees
 } = require('../controllers/employeeController');
 
 // All employee routes require authentication
@@ -25,6 +26,9 @@ router.get('/employees', getEmployees);
 
 // Add new employee
 router.post('/employees', addEmployeeValidation, addEmployee);
+
+// Search employees by department or position
+router.get('/employees/search', searchEmployees);
 
 // Get employee by ID
 router.get('/employees/:eid', getEmployeeById);
