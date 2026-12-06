@@ -14,6 +14,8 @@ const employeeRoutes = require('./routes/employeeRoutes');
 const logger = require('./utils/logger');
 const requestLogger = require('./middleware/requestLogger');
 
+const { notFound, errorHandler } = require('./middleware/errorMiddleware');
+
 const mongoose = require('mongoose');
 
 const app = express();
@@ -58,6 +60,12 @@ app.use('/api/v1/user', userRoutes);
 
 // Employee routes
 app.use('/api/v1/emp', employeeRoutes);
+
+// Handle nonexistent routes
+app.use(notFound);
+
+// Centralized error handling
+app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
