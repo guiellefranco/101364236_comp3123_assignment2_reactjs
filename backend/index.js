@@ -2,6 +2,10 @@
 require('dotenv').config();
 
 const express = require('express');
+
+const helmet = require('helmet');
+const cors = require('cors');
+
 const connectDB = require('./config/db');
 
 const userRoutes = require('./routes/userRoutes');
@@ -9,6 +13,17 @@ const employeeRoutes = require('./routes/employeeRoutes');
 
 const app = express();
 
+// Configure secure HTTP response headers
+app.use(helmet());
+
+// Restrict cross-origin requests to the allowed frontend
+app.use(cors({
+    origin: process.env.CORS_ORIGIN,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+// Parse incoming JSON requests
 app.use(express.json());
 
 // Test endpoint
