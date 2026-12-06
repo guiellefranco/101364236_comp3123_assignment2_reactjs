@@ -21,13 +21,29 @@ const employeeSchema = new mongoose.Schema({
     },
     gender: {
         type: String,
-        required: true
+        required: true,
+        trim: true
     },
     salary: {
         type: Number,
+        required: true,
+        min: 0
+    },
+    department: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    position: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    date_of_joining: {
+        type: Date,
         required: true
     },
-    // Reference to the User model for the creator of the employee record
+    // Reference to the creator of the employee record
     created_by: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',

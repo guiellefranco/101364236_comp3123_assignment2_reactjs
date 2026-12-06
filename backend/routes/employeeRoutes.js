@@ -5,6 +5,11 @@ const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
 
 const {
+    addEmployeeValidation,
+    updateEmployeeValidation
+} = require('../middleware/employeeValidation');
+
+const {
     getEmployees,
     addEmployee,
     getEmployeeById,
@@ -13,20 +18,19 @@ const {
 } = require('../controllers/employeeController');
 
 // All employee routes require authentication
-// Protects all five employee endpoints
 router.use(authMiddleware);
 
 // Get all employees
 router.get('/employees', getEmployees);
 
 // Add new employee
-router.post('/employees', addEmployee);
+router.post('/employees', addEmployeeValidation, addEmployee);
 
 // Get employee by ID
 router.get('/employees/:eid', getEmployeeById);
 
 // Update/Edit employee
-router.put('/employees/:eid', updateEmployee);
+router.put('/employees/:eid', updateEmployeeValidation, updateEmployee);
 
 // Delete employee
 router.delete('/employees', deleteEmployee);
