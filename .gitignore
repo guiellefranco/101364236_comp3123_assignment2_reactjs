@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# macOS files
+.DS_Store
+
+# Build output
+dist/
+build/
+.vercel/
+
+# Logs
+logs/
+*.log
+
+# Uploaded files
+uploads/
+!uploads/.gitkeep
+
+# IDE files
+.vscode/
+.idea/
