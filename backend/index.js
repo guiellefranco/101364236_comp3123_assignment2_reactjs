@@ -14,6 +14,8 @@ const employeeRoutes = require('./routes/employeeRoutes');
 const logger = require('./utils/logger');
 const requestLogger = require('./middleware/requestLogger');
 
+const mongoose = require('mongoose');
+
 const app = express();
 
 // Log API requests
@@ -36,6 +38,18 @@ app.use(express.json());
 app.get('/', (req, res) => {
     res.json({
         message: 'Employee Management API is running!'
+    });
+});
+
+// Health-check endpoint
+app.get('/health', (req, res) => {
+    const isConnected = mongoose.connection.readyState === 1;
+
+    res.status(isConnected ? 200 : 503).json({
+        status: isConnected ? 'healthy' : 'unhealthy',
+        database: isConnected ? 'connected' : 'disconnected',
+        uptime: process.uptime(),
+        timestamp: new Date().toISOString()
     });
 });
 
