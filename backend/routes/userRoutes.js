@@ -5,8 +5,13 @@ const router = express.Router();
 const { signup, login } = require('../controllers/userController');
 const authLimiter = require('../middleware/rateLimitMiddleware');
 
-// Apply rate limiting to authentication endpoints
-router.post('/signup', authLimiter, signup);
-router.post('/login', authLimiter, login);
+const {
+    signupValidation,
+    loginValidation
+} = require('../middleware/userValidation');
+
+// Apply rate limiting and input validation
+router.post('/signup', authLimiter, signupValidation, signup);
+router.post('/login', authLimiter, loginValidation, login);
 
 module.exports = router;
