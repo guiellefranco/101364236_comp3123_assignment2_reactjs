@@ -25,3 +25,7 @@ uploads/
 # IDE files
 .vscode/
 .idea/
+
+# Application logs
+logs/
+*.log

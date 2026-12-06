@@ -11,7 +11,13 @@ const connectDB = require('./config/db');
 const userRoutes = require('./routes/userRoutes');
 const employeeRoutes = require('./routes/employeeRoutes');
 
+const logger = require('./utils/logger');
+const requestLogger = require('./middleware/requestLogger');
+
 const app = express();
+
+// Log API requests
+app.use(requestLogger);
 
 // Configure secure HTTP response headers
 app.use(helmet());
@@ -46,7 +52,7 @@ const startServer = async () => {
 
     if (require.main === module) {
         app.listen(PORT, () => {
-            console.log(`Server running on port ${PORT}`);
+            logger.info(`Server running on port ${PORT}`);
         });
     }
 };
