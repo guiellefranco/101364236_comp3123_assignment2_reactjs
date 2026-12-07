@@ -347,6 +347,16 @@ Two-user ownership testing was performed to verify that users cannot retrieve, s
 
 The React frontend was tested locally for authentication, session persistence, employee management, search, profile picture functionality and logout.
 
+## Testing and Deployment Evidence
+
+A comprehensive PDF containing screenshots of backend API testing,
+security validation, MongoDB integration, employee CRUD operations,
+search functionality, profile picture management, and Vercel deployment
+is available below.
+
+[View Testing and Deployment Evidence (PDF)](docs/101364236_Assignment2_Testing_Evidence.pdf)
+
+
 ### Sample Test Accounts
 
 These accounts are intended for demonstration purposes only.
