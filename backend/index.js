@@ -20,6 +20,10 @@ const mongoose = require('mongoose');
 
 const app = express();
 
+if (process.env.VERCEL) {
+    app.set('trust proxy', 1);
+}
+
 // Log API requests
 app.use(requestLogger);
 
@@ -35,6 +39,15 @@ app.use(cors({
 
 // Parse incoming JSON requests
 app.use(express.json());
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(error);
+    }
+});
 
 // Test endpoint
 app.get('/', (req, res) => {
@@ -69,16 +82,16 @@ app.use(errorHandler);
 
 const PORT = process.env.PORT || 3000;
 
-const startServer = async () => {
-    await connectDB();
-
-    if (require.main === module) {
-        app.listen(PORT, () => {
-            logger.info(`Server running on port ${PORT}`);
+if (require.main === module && !process.env.VERCEL) {
+    connectDB()
+        .then(() => {
+            app.listen(PORT, () => {
+                logger.info(`Server running on port ${PORT}`);
+            });
+        })
+        .catch(() => {
+            process.exit(1);
         });
-    }
-};
-
-startServer();
+}
 
 module.exports = app;
