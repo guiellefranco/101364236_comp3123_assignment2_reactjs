@@ -366,7 +366,7 @@ https://github.com/guiellefranco/101364236_comp3123_assignment2_reactjs
 
 **Frontend Deployment:**
 
-https://frontend-git-main-personal-g.vercel.app
+https://frontend-kohl-iota-97.vercel.app
 
 **Backend Deployment:**
 
